@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Local After Effects project compatibility checker for AE 2020.">
+  <meta name="theme-color" content="#0b0c10">
+  <title>AE Backsave — AE 2020 compatibility checker</title>
+  <link rel="stylesheet" href="assets/css/styles.css">
+  <script defer src="assets/js/app.js"></script>
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="#top" aria-label="AE Backsave home">
+      <span class="brand-mark" aria-hidden="true"><i></i><i></i></span>
+      <span>AE Backsave</span>
+    </a>
+    <nav aria-label="Primary navigation">
+      <a href="#how-it-works">How it works</a>
+      <a href="#compatibility">Compatibility</a>
+      <a href="#privacy">Privacy</a>
+    </nav>
+    <a class="local-pill" href="#privacy"><i></i> Local processing</a>
+  </header>
+
+  <main>
+    <section class="hero" id="top">
+      <div class="hero-copy">
+        <p class="eyebrow">After Effects project checker</p>
+        <h1>Open newer After Effects projects in <span>AE 2020</span></h1>
+        <p class="hero-description">Files are inspected locally in your browser. Your originals stay untouched.</p>
+        <div class="privacy-proof">
+          <span class="shield" aria-hidden="true">✓</span>
+          <div><strong>Nothing is uploaded.</strong><small>Your project never leaves this device.</small></div>
+        </div>
+      </div>
+
+      <section class="converter-card" aria-labelledby="converter-title">
+        <div class="card-heading">
+          <div><p class="target-label">Target format</p><h2 id="converter-title">Backsave a project</h2></div>
+          <span class="target-chip">AE 2020 · 17.x</span>
+        </div>
+
+        <input class="visually-hidden" id="file-input" type="file" accept=".aep,.aepx,.ffx">
+
+        <div class="drop-zone" id="drop-zone">
+          <span class="file-icon" aria-hidden="true">↓</span>
+          <h3 id="drop-title">Drop a project here</h3>
+          <p>or</p>
+          <button class="primary-button" id="choose-button" type="button">Choose project</button>
+          <small>Accepts AEP, AEPX, and FFX · up to 750 MB</small>
+          <p class="file-error" id="file-error" role="alert" hidden></p>
+        </div>
+
+        <div class="analysis-state" id="analysis-state" hidden aria-live="polite">
+          <span class="spinner" aria-hidden="true"></span>
+          <p>Reading project structure…</p>
+          <small>Creating a local integrity fingerprint.</small>
+        </div>
+
+        <div class="file-summary" id="file-summary" hidden aria-live="polite">
+          <div class="file-summary-top">
+            <span class="format-badge" id="format-badge"></span>
+            <div><h3 id="file-name"></h3><p id="file-meta"></p></div>
+            <button class="text-button" id="change-button" type="button">Change</button>
+          </div>
+          <div class="result-banner" id="result-banner">
+            <span id="result-icon" aria-hidden="true">!</span>
+            <div><strong id="result-title"></strong><p id="result-message"></p></div>
+          </div>
+          <button class="primary-button full-width" id="continue-button" type="button">View safe conversion path</button>
+        </div>
+
+        <ol class="steps" aria-label="Conversion process">
+          <li id="step-one"><span>1</span><p>Analyze</p></li>
+          <li id="step-two"><span>2</span><p>Convert safely</p></li>
+          <li id="step-three"><span>3</span><p>Validate</p></li>
+        </ol>
+
+        <div class="compatibility-note">
+          <span aria-hidden="true">!</span>
+          <div><strong>Compatibility note</strong><p>Newer effects, plug-ins, expressions, or features may still need manual adjustment in AE 2020.</p></div>
+        </div>
+      </section>
+    </section>
+
+    <section class="results-section" id="report" hidden aria-labelledby="report-title">
+      <div class="section-heading">
+        <p class="eyebrow">Local analysis complete</p>
+        <h2 id="report-title">Your safe AE 2020 path</h2>
+        <p>No byte patching, no renamed version headers, and no changes to the selected original.</p>
+      </div>
+      <div class="inspection-grid">
+        <div><span>Source</span><strong id="source-value"></strong></div>
+        <div><span>Format</span><strong id="format-value"></strong></div>
+        <div><span>Target</span><strong>AE 2020 · 17.x</strong></div>
+        <div><span>Fingerprint</span><strong id="fingerprint-value"></strong></div>
+      </div>
+      <div class="outcome-card" id="outcome-card">
+        <span class="outcome-icon" id="outcome-icon">!</span>
+        <div>
+          <p class="outcome-kicker" id="outcome-kicker"></p>
+          <h3 id="outcome-title"></h3>
+          <p id="outcome-message"></p>
+          <div class="version-chain" id="version-chain"></div>
+          <ol class="safe-steps" id="safe-steps"></ol>
+          <div class="action-row">
+            <button class="primary-button" id="report-button" type="button">Download migration plan</button>
+            <button class="secondary-button" id="backup-button" type="button">Download untouched backup</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="content-section" id="how-it-works">
+      <div class="section-heading compact"><p class="eyebrow">How it works</p><h2>A safe path, not a risky version-number hack.</h2></div>
+      <div class="feature-grid">
+        <article><span>01</span><h3>Analyze locally</h3><p>The browser checks the file type, visible version metadata, size, and an integrity fingerprint.</p></article>
+        <article><span>02</span><h3>Choose the valid route</h3><p>Compatible projects receive a verified copy. Newer projects receive the required previous-major migration path.</p></article>
+        <article><span>03</span><h3>Validate in AE 2020</h3><p>Check plug-ins, fonts, footage, expressions, colors, and renders before production use.</p></article>
+      </div>
+    </section>
+
+    <section class="content-section" id="compatibility">
+      <div class="section-heading compact">
+        <p class="eyebrow">Compatibility</p>
+        <h2>Why unsafe conversion is blocked</h2>
+        <p>AEP and FFX files contain proprietary, version-specific binary data. Changing only a version marker can corrupt the project. Adobe’s supported method saves a copy for the previous major version from inside After Effects.</p>
+      </div>
+      <div class="compatibility-table">
+        <div><strong>AEP · AE 2020 or older</strong><span>Verified untouched copy</span></div>
+        <div><strong>AEP/AEPX · newer</strong><span>Back-save through After Effects</span></div>
+        <div><strong>FFX preset</strong><span>Test or rebuild inside AE 2020</span></div>
+      </div>
+      <a class="source-link" href="https://helpx.adobe.com/after-effects/using/projects.html" target="_blank" rel="noreferrer">Adobe project-saving guidance ↗</a>
+    </section>
+
+    <section class="content-section" id="privacy">
+      <div class="privacy-panel">
+        <span class="shield large" aria-hidden="true">✓</span>
+        <div><p class="eyebrow">Private by design</p><h2>Your project stays with you.</h2><p>Everything runs inside the browser tab. The selected file is not sent to a server, no history is kept, and the original is never overwritten.</p></div>
+      </div>
+    </section>
+  </main>
+
+  <footer><a class="brand" href="#top"><span class="brand-mark small" aria-hidden="true"><i></i><i></i></span><span>AE Backsave</span></a><p>Local AE compatibility checking.</p><a href="#top">Back to top ↑</a></footer>
+</body>
+</html>
